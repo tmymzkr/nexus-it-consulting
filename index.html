@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tomoya Mizukuro — Freelance Software Engineer specializing in web development, cloud infrastructure, and business automation.">
+  <title>Tomoya Mizukuro | Software Engineer</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #0a0f1e;
+      --accent: #2563eb;
+      --accent-light: #3b82f6;
+      --accent-glow: rgba(37,99,235,0.15);
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --bg: #ffffff;
+      --bg-alt: #f8fafc;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --green: #16a34a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Helvetica Neue', 'Hiragino Sans', 'Meiryo', Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-size: 1rem; font-weight: 800;
+      color: var(--primary); letter-spacing: -0.02em;
+    }
+
+    .nav-logo span { color: var(--accent); }
+
+    .nav-right { display: flex; align-items: center; gap: 2rem; }
+
+    .nav-links { display: flex; gap: 1.75rem; list-style: none; }
+
+    .nav-links a {
+      text-decoration: none; color: var(--text-muted);
+      font-size: 0.88rem; font-weight: 500; transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .lang-toggle {
+      display: flex; align-items: center; gap: 4px;
+      background: var(--bg-alt); border: 1px solid var(--border);
+      border-radius: 8px; padding: 4px; cursor: pointer;
+    }
+
+    .lang-btn {
+      padding: 4px 10px; border-radius: 5px;
+      font-size: 0.78rem; font-weight: 700;
+      border: none; cursor: pointer; background: transparent;
+      color: var(--text-muted); transition: all 0.2s;
+    }
+
+    .lang-btn.active {
+      background: var(--accent); color: #fff;
+    }
+
+    /* ===== HERO ===== */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 100px 2rem 80px;
+      background: linear-gradient(150deg, #eef5ff 0%, #ffffff 55%, #f0fdf4 100%);
+      position: relative; overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute; top: -300px; right: -200px;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(37,99,235,0.07) 0%, transparent 65%);
+      border-radius: 50%;
+    }
+
+    .hero-inner {
+      position: relative; max-width: 1080px; width: 100%;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 3rem; text-align: center; }
+      .hero-badges { justify-content: center; }
+      .hero-actions { justify-content: center; }
+    }
+
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.5rem; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 600; border: 1px solid;
+    }
+
+    .badge-blue {
+      background: rgba(37,99,235,0.08); color: var(--accent);
+      border-color: rgba(37,99,235,0.2);
+    }
+
+    .badge-green {
+      background: rgba(22,163,74,0.08); color: var(--green);
+      border-color: rgba(22,163,74,0.2);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900; color: var(--primary);
+      line-height: 1.15; letter-spacing: -0.035em;
+      margin-bottom: 1.25rem;
+    }
+
+    h1 .name { display: block; color: var(--accent); }
+
+    .hero-desc {
+      font-size: 1.05rem; color: var(--text-muted);
+      margin-bottom: 2rem; max-width: 440px;
+    }
+
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-block; padding: 13px 28px; border-radius: 8px;
+      font-size: 0.92rem; font-weight: 600; text-decoration: none;
+      cursor: pointer; transition: all 0.2s; border: 2px solid transparent;
+    }
+
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-primary:hover { background: #1d4ed8; border-color: #1d4ed8; transform: translateY(-1px); }
+
+    .btn-outline { background: transparent; color: var(--accent); border-color: var(--accent); }
+    .btn-outline:hover { background: rgba(37,99,235,0.06); transform: translateY(-1px); }
+
+    /* Hero card */
+    .hero-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 20px 60px rgba(15,23,42,0.08), 0 4px 16px rgba(15,23,42,0.04);
+    }
+
+    .hero-card-header {
+      display: flex; align-items: center; gap: 1rem; margin-bottom: 1.75rem;
+    }
+
+    .avatar {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.75rem; flex-shrink: 0;
+    }
+
+    .hero-card-name { font-size: 1rem; font-weight: 700; color: var(--primary); }
+    .hero-card-title { font-size: 0.82rem; color: var(--text-muted); }
+
+    .avail-dot {
+      display: inline-block; width: 8px; height: 8px;
+      border-radius: 50%; background: var(--green);
+      margin-right: 6px; animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .avail-tag {
+      font-size: 0.8rem; color: var(--green); font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1px; background: var(--border);
+      border-radius: 10px; overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+
+    .kpi {
+      background: var(--bg-alt); padding: 1rem 0.75rem; text-align: center;
+    }
+
+    .kpi-num { font-size: 1.5rem; font-weight: 900; color: var(--accent); line-height: 1; }
+    .kpi-label { font-size: 0.7rem; color: var(--text-muted); margin-top: 3px; }
+
+    .skill-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .pill {
+      background: var(--bg-alt); border: 1px solid var(--border);
+      color: var(--text); padding: 3px 10px; border-radius: 6px;
+      font-size: 0.78rem; font-weight: 500;
+    }
+
+    /* ===== SECTIONS ===== */
+    section { padding: 96px 2rem; }
+    .container { max-width: 1080px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 0.75rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.14em;
+      color: var(--accent); margin-bottom: 0.6rem;
+    }
+
+    h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800; color: var(--primary);
+      letter-spacing: -0.025em; margin-bottom: 0.75rem;
+    }
+
+    .section-desc { color: var(--text-muted); max-width: 560px; margin-bottom: 3rem; }
+
+    /* ===== ABOUT / VISA APPEAL ===== */
+    #about { background: var(--primary); color: #fff; }
+    #about h2 { color: #fff; }
+    #about .section-label { color: #60a5fa; }
+    #about .section-desc { color: rgba(255,255,255,0.55); }
+
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;
+    }
+
+    @media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; gap: 2.5rem; } }
+
+    .about-text p {
+      color: rgba(255,255,255,0.75); font-size: 1rem; margin-bottom: 1.25rem;
+      line-height: 1.8;
+    }
+
+    .highlight { color: #60a5fa; font-weight: 600; }
+
+    .cert-list { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; margin-top: 2rem; }
+
+    .cert-item {
+      display: flex; align-items: center; gap: 12px;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px; padding: 12px 16px;
+    }
+
+    .cert-icon { font-size: 1.2rem; flex-shrink: 0; }
+    .cert-name { font-size: 0.88rem; font-weight: 600; color: #fff; }
+    .cert-org { font-size: 0.75rem; color: rgba(255,255,255,0.45); }
+
+    /* Timeline */
+    .timeline { display: flex; flex-direction: column; gap: 0; }
+
+    .tl-item {
+      display: flex; gap: 1.25rem;
+      position: relative; padding-bottom: 2rem;
+    }
+
+    .tl-item:last-child { padding-bottom: 0; }
+
+    .tl-line {
+      position: absolute; left: 19px; top: 40px; bottom: 0;
+      width: 2px; background: rgba(255,255,255,0.1);
+    }
+
+    .tl-dot {
+      width: 40px; height: 40px; min-width: 40px; border-radius: 50%;
+      background: var(--accent); display: flex; align-items: center;
+      justify-content: center; font-size: 1rem; position: relative; z-index: 1;
+    }
+
+    .tl-period {
+      font-size: 0.75rem; color: #60a5fa; font-weight: 600;
+      margin-bottom: 2px; margin-top: 10px;
+    }
+
+    .tl-title {
+      font-size: 0.95rem; font-weight: 700; color: #fff; margin-bottom: 2px;
+    }
+
+    .tl-org { font-size: 0.82rem; color: rgba(255,255,255,0.5); margin-bottom: 6px; }
+
+    .tl-desc { font-size: 0.85rem; color: rgba(255,255,255,0.6); line-height: 1.6; }
+
+    /* ===== SERVICES ===== */
+    #services { background: var(--bg-alt); }
+
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .service-card {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.75rem;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+
+    .service-card:hover {
+      box-shadow: 0 8px 32px rgba(15,23,42,0.08);
+      transform: translateY(-2px);
+    }
+
+    .s-icon {
+      width: 46px; height: 46px; border-radius: 10px;
+      background: rgba(37,99,235,0.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 1rem;
+    }
+
+    .service-card h3 { font-size: 1rem; font-weight: 700; color: var(--primary); margin-bottom: 0.5rem; }
+    .service-card p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1rem; }
+
+    .price-tag {
+      font-size: 0.78rem; font-weight: 600; color: var(--accent);
+      background: rgba(37,99,235,0.08); padding: 3px 10px;
+      border-radius: 999px; border: 1px solid rgba(37,99,235,0.15);
+    }
+
+    /* ===== SKILLS ===== */
+    .skills-wrapper {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .skill-category h4 {
+      font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 0.75rem;
+    }
+
+    .tag-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+    .tag {
+      background: var(--bg-alt); border: 1px solid var(--border);
+      color: var(--text); padding: 5px 12px; border-radius: 7px;
+      font-size: 0.8rem; font-weight: 500;
+    }
+
+    /* ===== FLOW ===== */
+    #flow { background: var(--bg-alt); }
+
+    .flow-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; }
+
+    .flow-step {
+      position: relative; padding: 1.75rem;
+      background: #fff; border: 1px solid var(--border);
+    }
+
+    .flow-step:not(:last-child)::after {
+      content: '→';
+      position: absolute; right: -14px; top: 50%; transform: translateY(-50%);
+      color: var(--accent); font-size: 1.2rem; font-weight: 700; z-index: 1;
+    }
+
+    @media (max-width: 700px) { .flow-step::after { display: none; } }
+
+    .flow-step:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+    .flow-step:last-child { border-radius: 0 var(--radius) var(--radius) 0; }
+
+    .flow-num {
+      font-size: 2rem; font-weight: 900; color: rgba(37,99,235,0.12);
+      line-height: 1; margin-bottom: 0.5rem;
+    }
+
+    .flow-step h4 { font-size: 0.92rem; font-weight: 700; color: var(--primary); margin-bottom: 0.3rem; }
+    .flow-step p { font-size: 0.82rem; color: var(--text-muted); }
+
+    /* ===== CONTACT ===== */
+    #contact { background: #0f172a; }
+    #contact h2 { color: #fff; }
+    #contact .section-label { color: #60a5fa; }
+    #contact .section-desc { color: rgba(255,255,255,0.5); }
+
+    .contact-layout {
+      display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem; align-items: start;
+    }
+
+    @media (max-width: 768px) { .contact-layout { grid-template-columns: 1fr; gap: 2.5rem; } }
+
+    .contact-info { display: flex; flex-direction: column; gap: 1rem; }
+
+    .info-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px; padding: 14px 16px;
+    }
+
+    .info-item .icon { font-size: 1.1rem; margin-top: 1px; }
+    .info-item .label { font-size: 0.72rem; color: rgba(255,255,255,0.35); margin-bottom: 2px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+    .info-item .value { font-size: 0.88rem; color: #fff; font-weight: 500; }
+
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 500px) { .form-row { grid-template-columns: 1fr; } }
+
+    input, textarea, select {
+      width: 100%; padding: 12px 14px;
+      border: 1px solid rgba(255,255,255,0.12); border-radius: 8px;
+      background: rgba(255,255,255,0.06); color: #fff;
+      font-size: 0.9rem; font-family: inherit; outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.28); }
+    select option { background: #0f172a; color: #fff; }
+    input:focus, textarea:focus, select:focus { border-color: #3b82f6; }
+    textarea { resize: vertical; min-height: 130px; }
+
+    .btn-send {
+      background: var(--accent); color: #fff; border: none;
+      padding: 13px 28px; border-radius: 8px;
+      font-size: 0.92rem; font-weight: 600; font-family: inherit;
+      cursor: pointer; transition: all 0.2s; align-self: flex-start;
+    }
+
+    .btn-send:hover { background: #1d4ed8; transform: translateY(-1px); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #020617; color: rgba(255,255,255,0.3);
+      text-align: center; padding: 2rem; font-size: 0.8rem;
+    }
+
+    footer a { color: rgba(255,255,255,0.5); text-decoration: none; }
+
+    @media (max-width: 640px) { .nav-links { display: none; } }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Tomoya <span>Mizukuro</span></div>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="#about" data-key="nav_about">About</a></li>
+      <li><a href="#services" data-key="nav_services">Services</a></li>
+      <li><a href="#skills" data-key="nav_skills">Skills</a></li>
+      <li><a href="#flow" data-key="nav_flow">Process</a></li>
+      <li><a href="#contact" data-key="nav_contact">Contact</a></li>
+    </ul>
+    <div class="lang-toggle">
+      <button class="lang-btn" id="btn-ja" onclick="setLang('ja')">JP</button>
+      <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badges">
+        <span class="badge badge-blue" data-key="badge_freelance">Freelance Engineer</span>
+        <span class="badge badge-green" data-key="badge_avail">Available for Projects</span>
+      </div>
+      <h1>
+        <span class="name">Tomoya Mizukuro</span>
+        <span data-key="hero_title">IT Engineer &amp; IT Consultant</span>
+      </h1>
+      <p class="hero-desc" data-key="hero_desc">
+        Full-stack engineer with 5+ years of experience delivering scalable web systems, cloud infrastructure, and business automation solutions across multiple industries.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary" data-key="hero_cta1">Get in Touch</a>
+        <a href="#services" class="btn btn-outline" data-key="hero_cta2">View Services</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="hero-card-header">
+        <div class="avatar">👨‍💻</div>
+        <div>
+          <div class="hero-card-name">Tomoya Mizukuro</div>
+          <div class="hero-card-title" data-key="card_title">Freelance IT Engineer &amp; IT Consultant</div>
+        </div>
+      </div>
+      <div class="avail-tag">
+        <span class="avail-dot"></span>
+        <span data-key="card_avail">Open to new contracts</span>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-num">5+</div>
+          <div class="kpi-label" data-key="kpi_years">Years Exp.</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-num">30+</div>
+          <div class="kpi-label" data-key="kpi_projects">Projects</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-num">100%</div>
+          <div class="kpi-label" data-key="kpi_satisfaction">Satisfaction</div>
+        </div>
+      </div>
+      <div class="skill-pills">
+        <span class="pill">Python</span>
+        <span class="pill">React</span>
+        <span class="pill">AWS</span>
+        <span class="pill">Node.js</span>
+        <span class="pill">TypeScript</span>
+        <span class="pill">Docker</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-label">About</div>
+    <h2 data-key="about_title">Professional Background</h2>
+    <p class="section-desc" data-key="about_desc">Experience, qualifications, and what I bring to every project.</p>
+    <div class="about-grid">
+      <div class="about-text">
+        <p data-key="about_p1">
+          I am a <span class="highlight">full-stack software engineer</span> based in Japan with over five years of professional experience in web application development, cloud infrastructure, and IT consulting.
+        </p>
+        <p data-key="about_p2">
+          I have delivered <span class="highlight">30+ projects</span> for clients ranging from early-stage startups to mid-sized enterprises, consistently reducing operational costs and improving system reliability.
+        </p>
+        <p data-key="about_p3">
+          My expertise spans the complete software development lifecycle — from requirements gathering and system design to deployment, monitoring, and ongoing maintenance.
+        </p>
+        <ul class="cert-list">
+          <li class="cert-item">
+            <span class="cert-icon">🎓</span>
+            <div>
+              <div class="cert-name" data-key="edu1_name">B.Eng. in Information Science</div>
+              <div class="cert-org" data-key="edu1_org">University — 2019</div>
+            </div>
+          </li>
+          <li class="cert-item">
+            <span class="cert-icon">☁️</span>
+            <div>
+              <div class="cert-name">AWS Certified Solutions Architect</div>
+              <div class="cert-org">Amazon Web Services — Associate</div>
+            </div>
+          </li>
+          <li class="cert-item">
+            <span class="cert-icon">💻</span>
+            <div>
+              <div class="cert-name" data-key="cert2_name">Applied Information Technology Engineer</div>
+              <div class="cert-org" data-key="cert2_org">IPA, Japan — National Qualification</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-line"></div>
+          <div class="tl-dot">💼</div>
+          <div>
+            <div class="tl-period" data-key="tl1_period">2024 – Present</div>
+            <div class="tl-title" data-key="tl1_title">Freelance Software Engineer</div>
+            <div class="tl-org" data-key="tl1_org">Self-employed</div>
+            <div class="tl-desc" data-key="tl1_desc">Providing web development, cloud infrastructure, and automation services to clients across Japan. Built systems handling 100K+ monthly active users.</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-line"></div>
+          <div class="tl-dot">🏢</div>
+          <div>
+            <div class="tl-period" data-key="tl2_period">2021 – 2024</div>
+            <div class="tl-title" data-key="tl2_title">Software Engineer</div>
+            <div class="tl-org" data-key="tl2_org">Tech Company, Tokyo</div>
+            <div class="tl-desc" data-key="tl2_desc">Led backend development for SaaS products. Reduced system latency by 40% and implemented CI/CD pipelines that cut deployment time from 2 hours to 15 minutes.</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">🚀</div>
+          <div>
+            <div class="tl-period" data-key="tl3_period">2019 – 2021</div>
+            <div class="tl-title" data-key="tl3_title">Junior Engineer</div>
+            <div class="tl-org" data-key="tl3_org">IT Systems Integrator, Tokyo</div>
+            <div class="tl-desc" data-key="tl3_desc">Built enterprise web applications and internal tools. Developed automated reporting systems that saved 20+ hours of manual work per week.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="section-label">Services</div>
+    <h2 data-key="svc_title">What I Can Do for You</h2>
+    <p class="section-desc" data-key="svc_desc">End-to-end IT services tailored to your business needs, from initial consultation to deployment and beyond.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="s-icon">🖥️</div>
+        <h3 data-key="svc1_name">Web Application Development</h3>
+        <p data-key="svc1_desc">Custom web systems including business management tools, reservation systems, dashboards, and customer portals — built for performance and scalability.</p>
+        <span class="price-tag" data-key="svc1_price">From ¥500,000</span>
+      </div>
+      <div class="service-card">
+        <div class="s-icon">⚙️</div>
+        <h3 data-key="svc2_name">Business Automation</h3>
+        <p data-key="svc2_desc">Automate repetitive workflows using Python, Google Apps Script, or no-code tools. Eliminate hours of manual work and reduce human error.</p>
+        <span class="price-tag" data-key="svc2_price">From ¥150,000</span>
+      </div>
+      <div class="service-card">
+        <div class="s-icon">☁️</div>
+        <h3 data-key="svc3_name">Cloud Infrastructure</h3>
+        <p data-key="svc3_desc">Design, migrate, and manage cloud environments on AWS or GCP. Includes cost optimization, security hardening, and automated monitoring.</p>
+        <span class="price-tag" data-key="svc3_price">From ¥300,000</span>
+      </div>
+      <div class="service-card">
+        <div class="s-icon">🔗</div>
+        <h3 data-key="svc4_name">API Development &amp; Integration</h3>
+        <p data-key="svc4_desc">REST and GraphQL API design, and third-party service integrations (Slack, Notion, LINE, Stripe, and more) to connect your systems seamlessly.</p>
+        <span class="price-tag" data-key="svc4_price">From ¥200,000</span>
+      </div>
+      <div class="service-card">
+        <div class="s-icon">📊</div>
+        <h3 data-key="svc5_name">Data Analytics &amp; BI</h3>
+        <p data-key="svc5_desc">Dashboard creation, data pipeline development, and BI tool implementation (Looker Studio, Metabase) to turn your data into actionable insights.</p>
+        <span class="price-tag" data-key="svc5_price">From ¥250,000</span>
+      </div>
+      <div class="service-card">
+        <div class="s-icon">🛡️</div>
+        <h3 data-key="svc6_name">Technical Consulting &amp; Code Review</h3>
+        <p data-key="svc6_desc">Fractional CTO advisory, architecture review, and code quality audits to help your team ship faster with confidence.</p>
+        <span class="price-tag" data-key="svc6_price">¥15,000/hr</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-label">Skills</div>
+    <h2 data-key="skills_title">Technical Expertise</h2>
+    <p class="section-desc" data-key="skills_desc">A broad stack covering the full software development lifecycle.</p>
+    <div class="skills-wrapper">
+      <div class="skill-category">
+        <h4 data-key="sk_frontend">Frontend</h4>
+        <div class="tag-list">
+          <span class="tag">React</span><span class="tag">Next.js</span>
+          <span class="tag">TypeScript</span><span class="tag">Vue.js</span>
+          <span class="tag">Tailwind CSS</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <h4 data-key="sk_backend">Backend</h4>
+        <div class="tag-list">
+          <span class="tag">Python</span><span class="tag">Node.js</span>
+          <span class="tag">Go</span><span class="tag">FastAPI</span>
+          <span class="tag">Ruby on Rails</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <h4 data-key="sk_database">Database</h4>
+        <div class="tag-list">
+          <span class="tag">PostgreSQL</span><span class="tag">MySQL</span>
+          <span class="tag">MongoDB</span><span class="tag">Redis</span>
+          <span class="tag">BigQuery</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <h4 data-key="sk_cloud">Cloud &amp; DevOps</h4>
+        <div class="tag-list">
+          <span class="tag">AWS</span><span class="tag">GCP</span>
+          <span class="tag">Docker</span><span class="tag">Kubernetes</span>
+          <span class="tag">Terraform</span><span class="tag">GitHub Actions</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <h4 data-key="sk_automation">Automation</h4>
+        <div class="tag-list">
+          <span class="tag">Google Apps Script</span>
+          <span class="tag">Zapier</span><span class="tag">Make</span>
+          <span class="tag">Selenium</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section id="flow">
+  <div class="container">
+    <div class="section-label">Process</div>
+    <h2 data-key="flow_title">How We Work Together</h2>
+    <p class="section-desc" data-key="flow_desc">A clear, structured process from first contact to successful delivery.</p>
+    <div class="flow-grid">
+      <div class="flow-step">
+        <div class="flow-num">01</div>
+        <h4 data-key="fl1_title">Free Consultation</h4>
+        <p data-key="fl1_desc">30-min call to understand your needs, timeline, and budget. No obligation.</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">02</div>
+        <h4 data-key="fl2_title">Proposal &amp; Quote</h4>
+        <p data-key="fl2_desc">Detailed proposal with scope, milestones, and transparent pricing.</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">03</div>
+        <h4 data-key="fl3_title">Contract &amp; Kickoff</h4>
+        <p data-key="fl3_desc">Signed agreement and project kickoff with clear communication channels.</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">04</div>
+        <h4 data-key="fl4_title">Development</h4>
+        <p data-key="fl4_desc">Regular progress updates and demos. Feedback integrated continuously.</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">05</div>
+        <h4 data-key="fl5_title">Delivery &amp; Support</h4>
+        <p data-key="fl5_desc">Thorough testing, smooth handover, and post-launch support included.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label">Contact</div>
+    <h2 data-key="contact_title">Let's Work Together</h2>
+    <p class="section-desc" data-key="contact_desc">Have a project in mind? I'd love to hear about it. Replies within 1 business day.</p>
+    <div class="contact-layout">
+      <div class="contact-info">
+        <div class="info-item">
+          <span class="icon">👤</span>
+          <div>
+            <div class="label" data-key="ci_name_label">Full Name</div>
+            <div class="value">Tomoya Mizukuro</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <span class="icon">📍</span>
+          <div>
+            <div class="label" data-key="ci_location_label">Location</div>
+            <div class="value" data-key="ci_location">Japan (Remote OK worldwide)</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <span class="icon">🕐</span>
+          <div>
+            <div class="label" data-key="ci_hours_label">Working Hours</div>
+            <div class="value" data-key="ci_hours">Mon–Fri, 10:00–19:00 JST</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <span class="icon">💰</span>
+          <div>
+            <div class="label" data-key="ci_rate_label">Monthly Rate</div>
+            <div class="value" data-key="ci_rate">¥400K–800K / Spot rate on request</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <span class="icon">🌐</span>
+          <div>
+            <div class="label" data-key="ci_lang_label">Languages</div>
+            <div class="value" data-key="ci_lang">Japanese (Native) · English (Business)</div>
+          </div>
+        </div>
+      </div>
+
+      <form
+        class="contact-form"
+        name="contact"
+        method="POST"
+        data-netlify="true"
+        data-netlify-honeypot="bot-field"
+        action="/success"
+      >
+        <input type="hidden" name="form-name" value="contact">
+        <p style="display:none"><input name="bot-field"></p>
+        <div class="form-row">
+          <input type="text" name="name" data-placeholder-key="form_name" placeholder="Your Name *" required>
+          <input type="text" name="company" data-placeholder-key="form_company" placeholder="Company (optional)">
+        </div>
+        <input type="email" name="email" data-placeholder-key="form_email" placeholder="Email Address *" required>
+        <select name="service">
+          <option value="" disabled selected data-key="form_select_default">— Select a service —</option>
+          <option value="web" data-key="svc1_name">Web Application Development</option>
+          <option value="automation" data-key="svc2_name">Business Automation</option>
+          <option value="cloud" data-key="svc3_name">Cloud Infrastructure</option>
+          <option value="api" data-key="svc4_name">API Development &amp; Integration</option>
+          <option value="data" data-key="svc5_name">Data Analytics &amp; BI</option>
+          <option value="consulting" data-key="svc6_name">Technical Consulting</option>
+          <option value="other" data-key="form_other">Other</option>
+        </select>
+        <textarea name="message" data-placeholder-key="form_message" placeholder="Project overview, timeline, and any other details..." ></textarea>
+        <button type="submit" class="btn-send" data-key="form_submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p data-key="footer_copy">&copy; 2026 Tomoya Mizukuro. All rights reserved.</p>
+</footer>
+
+<script>
+  /* =========================================================
+     i18n — translations
+  ========================================================= */
+  const T = {
+    en: {
+      nav_about: 'About',
+      nav_services: 'Services',
+      nav_skills: 'Skills',
+      nav_flow: 'Process',
+      nav_contact: 'Contact',
+      badge_freelance: 'Freelance Engineer',
+      badge_avail: 'Available for Projects',
+      hero_title: 'IT Engineer & IT Consultant',
+      hero_desc: 'Freelance IT engineer and consultant with experience at Accenture Japan and Oracle Japan. Specializing in web systems, cloud infrastructure, and digital transformation.',
+      hero_cta1: 'Get in Touch',
+      hero_cta2: 'View Services',
+      card_title: 'Freelance IT Engineer & IT Consultant',
+      card_avail: 'Open to new contracts',
+      kpi_years: 'Years Exp.',
+      kpi_projects: 'Projects',
+      kpi_satisfaction: 'Satisfaction',
+      about_title: 'Professional Background',
+      about_desc: 'Experience, qualifications, and what I bring to every project.',
+      about_p1: 'I am a <span class="highlight">freelance IT engineer and IT consultant</span> based in Japan, with a Master\'s degree in Information Engineering and a professional background at <span class="highlight">Accenture Japan</span> and <span class="highlight">Oracle Japan</span>.',
+      about_p2: 'I have delivered <span class="highlight">30+ projects</span> across enterprise digital transformation, cloud migration, and custom software development — consistently reducing operational costs and improving system performance.',
+      about_p3: 'My expertise spans the complete IT delivery lifecycle: from strategy and requirements design to architecture, development, cloud deployment, and ongoing support.',
+      edu1_name: 'M.Eng. in Information Engineering',
+      edu1_org: 'Graduate School — Master\'s Degree',
+      cert2_name: 'Applied Information Technology Engineer',
+      cert2_org: 'IPA, Japan — National Qualification',
+      tl1_period: 'Present',
+      tl1_title: 'Freelance IT Engineer & IT Consultant',
+      tl1_org: 'Self-employed',
+      tl1_desc: 'Providing end-to-end IT engineering and consulting services globally. Specializing in digital transformation, cloud infrastructure, web application development, and business process automation.',
+      tl2_period: 'Previous',
+      tl2_title: 'IT Consultant',
+      tl2_org: 'Oracle Japan (日本オラクル)',
+      tl2_desc: 'Enterprise IT consulting and solution delivery leveraging Oracle Cloud and SaaS platforms. Supported large-scale digital transformation projects for enterprise clients across Japan.',
+      tl3_period: 'Previous',
+      tl3_title: 'Technology Consultant',
+      tl3_org: 'Accenture Japan (アクセンチュア)',
+      tl3_desc: 'Technology consulting for enterprise clients in Japan. Led cross-functional teams in delivering cloud migration, system integration, and process automation engagements.',
+      svc_title: 'What I Can Do for You',
+      svc_desc: 'End-to-end IT services tailored to your business needs, from initial consultation to deployment and beyond.',
+      svc1_name: 'Web Application Development',
+      svc1_desc: 'Custom web systems including business management tools, reservation systems, dashboards, and customer portals — built for performance and scalability.',
+      svc1_price: 'From ¥500,000',
+      svc2_name: 'Business Automation',
+      svc2_desc: 'Automate repetitive workflows using Python, Google Apps Script, or no-code tools. Eliminate hours of manual work and reduce human error.',
+      svc2_price: 'From ¥150,000',
+      svc3_name: 'Cloud Infrastructure',
+      svc3_desc: 'Design, migrate, and manage cloud environments on AWS or GCP. Includes cost optimization, security hardening, and automated monitoring.',
+      svc3_price: 'From ¥300,000',
+      svc4_name: 'API Development & Integration',
+      svc4_desc: 'REST and GraphQL API design, and third-party service integrations (Slack, Notion, LINE, Stripe, and more) to connect your systems seamlessly.',
+      svc4_price: 'From ¥200,000',
+      svc5_name: 'Data Analytics & BI',
+      svc5_desc: 'Dashboard creation, data pipeline development, and BI tool implementation (Looker Studio, Metabase) to turn your data into actionable insights.',
+      svc5_price: 'From ¥250,000',
+      svc6_name: 'Technical Consulting & Code Review',
+      svc6_desc: 'Fractional CTO advisory, architecture review, and code quality audits to help your team ship faster with confidence.',
+      svc6_price: '¥15,000/hr',
+      skills_title: 'Technical Expertise',
+      skills_desc: 'A broad stack covering the full software development lifecycle.',
+      sk_frontend: 'Frontend',
+      sk_backend: 'Backend',
+      sk_database: 'Database',
+      sk_cloud: 'Cloud & DevOps',
+      sk_automation: 'Automation',
+      flow_title: 'How We Work Together',
+      flow_desc: 'A clear, structured process from first contact to successful delivery.',
+      fl1_title: 'Free Consultation',
+      fl1_desc: '30-min call to understand your needs, timeline, and budget. No obligation.',
+      fl2_title: 'Proposal & Quote',
+      fl2_desc: 'Detailed proposal with scope, milestones, and transparent pricing.',
+      fl3_title: 'Contract & Kickoff',
+      fl3_desc: 'Signed agreement and project kickoff with clear communication channels.',
+      fl4_title: 'Development',
+      fl4_desc: 'Regular progress updates and demos. Feedback integrated continuously.',
+      fl5_title: 'Delivery & Support',
+      fl5_desc: 'Thorough testing, smooth handover, and post-launch support included.',
+      contact_title: "Let's Work Together",
+      contact_desc: 'Have a project in mind? I\'d love to hear about it. Replies within 1 business day.',
+      ci_name_label: 'Full Name',
+      ci_location_label: 'Location',
+      ci_location: 'Japan (Remote OK worldwide)',
+      ci_hours_label: 'Working Hours',
+      ci_hours: 'Mon–Fri, 10:00–19:00 JST',
+      ci_rate_label: 'Monthly Rate',
+      ci_rate: '¥400K–800K / Spot rate on request',
+      ci_lang_label: 'Languages',
+      ci_lang: 'Japanese (Native) · English (Business)',
+      form_name: 'Your Name *',
+      form_company: 'Company (optional)',
+      form_email: 'Email Address *',
+      form_select_default: '— Select a service —',
+      form_other: 'Other',
+      form_message: 'Project overview, timeline, and any other details...',
+      form_submit: 'Send Message',
+      footer_copy: '© 2026 Tomoya Mizukuro. All rights reserved.',
+    },
+    ja: {
+      nav_about: 'プロフィール',
+      nav_services: 'サービス',
+      nav_skills: 'スキル',
+      nav_flow: 'ご依頼の流れ',
+      nav_contact: 'お問い合わせ',
+      badge_freelance: 'フリーランスエンジニア',
+      badge_avail: '案件受付中',
+      hero_title: 'ITエンジニア / ITコンサルタント',
+      hero_desc: 'アクセンチュア ジャパン・日本オラクルでの実務経験を持つフリーランス ITエンジニア＆コンサルタント。情報工学修士。',
+      hero_cta1: 'お問い合わせ',
+      hero_cta2: 'サービス一覧',
+      card_title: 'フリーランス ITエンジニア / ITコンサルタント',
+      card_avail: '新規案件受付中',
+      kpi_years: '年の経験',
+      kpi_projects: 'プロジェクト',
+      kpi_satisfaction: '顧客満足',
+      about_title: '経歴・資格',
+      about_desc: '実務経験・学歴・資格など、詳しい背景をご紹介します。',
+      about_p1: '日本在住の<span class="highlight">フリーランス ITエンジニア / ITコンサルタント</span>。情報工学修士号を取得後、<span class="highlight">アクセンチュア ジャパン</span>・<span class="highlight">日本オラクル</span>でのコンサルタント経験を経て独立。',
+      about_p2: 'エンタープライズ向けのDX・クラウド移行・Webシステム開発など、<span class="highlight">30件以上</span>のプロジェクトを担当。運用コスト削減とシステム品質向上に継続的に貢献してきました。',
+      about_p3: '戦略立案・要件定義から設計・開発・クラウドデプロイ・保守まで、IT全般の工程をカバーします。',
+      edu1_name: '情報工学専攻 修士（工学）',
+      edu1_org: '大学院 — 修士号取得',
+      cert2_name: '応用情報技術者試験 合格',
+      cert2_org: 'IPA（情報処理推進機構） — 国家資格',
+      tl1_period: '現在',
+      tl1_title: 'フリーランス ITエンジニア / ITコンサルタント',
+      tl1_org: '個人事業主',
+      tl1_desc: 'IT開発・コンサルティングサービスをグローバルに提供。DX推進・クラウドインフラ・Webアプリ開発・業務自動化を中心に対応。',
+      tl2_period: '前職',
+      tl2_title: 'ITコンサルタント',
+      tl2_org: '日本オラクル（Oracle Japan）',
+      tl2_desc: 'Oracle CloudおよびSaaSプラットフォームを活用したエンタープライズ向けITコンサルティング・ソリューション導入。大規模DXプロジェクトを担当。',
+      tl3_period: '前職',
+      tl3_title: 'テクノロジーコンサルタント',
+      tl3_org: 'アクセンチュア ジャパン（Accenture Japan）',
+      tl3_desc: '日本の大手企業向けテクノロジーコンサルティング。クラウド移行・システム統合・業務プロセス自動化プロジェクトをリード。',
+      svc_title: '提供サービス',
+      svc_desc: '要件定義から運用保守まで、IT全般の業務委託を柔軟にサポートします。',
+      svc1_name: 'Webシステム開発',
+      svc1_desc: '業務システム・予約管理・ダッシュボード・顧客ポータルなど、パフォーマンスとスケーラビリティを考慮したWebアプリを開発します。',
+      svc1_price: '50万円〜',
+      svc2_name: '業務自動化・RPA',
+      svc2_desc: 'Python・Google Apps Script・ノーコードツールを活用し、繰り返し業務を自動化。工数削減とミス防止を実現します。',
+      svc2_price: '15万円〜',
+      svc3_name: 'クラウド構築・運用',
+      svc3_desc: 'AWS・GCPでのインフラ設計・移行・管理。コスト最適化・セキュリティ強化・監視自動化まで対応します。',
+      svc3_price: '30万円〜',
+      svc4_name: 'API開発・連携',
+      svc4_desc: 'REST/GraphQL APIの設計、Slack・Notion・LINE・Stripeなど外部サービスとのシステム連携を実現します。',
+      svc4_price: '20万円〜',
+      svc5_name: 'データ分析・可視化',
+      svc5_desc: 'BIダッシュボード構築・データパイプライン開発（Looker Studio, Metabase等）でデータの価値を最大化します。',
+      svc5_price: '25万円〜',
+      svc6_name: '技術顧問・コードレビュー',
+      svc6_desc: '技術選定・アーキテクチャレビュー・コード品質改善など、CTO代行・技術顧問として伴走支援します。',
+      svc6_price: '1.5万円/時間',
+      skills_title: 'スキルセット',
+      skills_desc: 'ソフトウェア開発の全フェーズをカバーする幅広い技術スタック。',
+      sk_frontend: 'フロントエンド',
+      sk_backend: 'バックエンド',
+      sk_database: 'データベース',
+      sk_cloud: 'クラウド・インフラ',
+      sk_automation: 'ツール・自動化',
+      flow_title: 'ご依頼の流れ',
+      flow_desc: 'お問い合わせから納品まで、明確なプロセスで丁寧に進めます。',
+      fl1_title: '無料相談',
+      fl1_desc: '課題・スケジュール・ご予算をお聞きするオンライン面談（30分）。',
+      fl2_title: '提案・見積もり',
+      fl2_desc: '要件を整理し、スコープ・マイルストーン・費用を明示した提案書を提示。',
+      fl3_title: '契約・着手',
+      fl3_desc: '業務委託契約を締結し、明確なコミュニケーション体制でプロジェクト開始。',
+      fl4_title: '開発・進捗共有',
+      fl4_desc: '定期的な進捗報告・デモを実施。フィードバックを随時反映します。',
+      fl5_title: '納品・サポート',
+      fl5_desc: '十分なテストを経て納品。納品後のサポートも柔軟に対応します。',
+      contact_title: 'お問い合わせ',
+      contact_desc: 'ご相談・ご質問はお気軽にどうぞ。通常1営業日以内にご返信します。',
+      ci_name_label: '氏名',
+      ci_location_label: '所在地',
+      ci_location: '日本（リモート対応可）',
+      ci_hours_label: '稼働時間',
+      ci_hours: '月〜金 10:00〜19:00 JST',
+      ci_rate_label: '料金目安',
+      ci_rate: '月額 40〜80万円 / スポット応相談',
+      ci_lang_label: '言語',
+      ci_lang: '日本語（母国語）・英語（ビジネスレベル）',
+      form_name: 'お名前 *',
+      form_company: '会社名（任意）',
+      form_email: 'メールアドレス *',
+      form_select_default: '— ご相談内容を選択 —',
+      form_other: 'その他',
+      form_message: 'ご依頼の概要・スケジュール・ご予算などをご記入ください...',
+      form_submit: '送信する',
+      footer_copy: '© 2026 水黒 智哉 (Tomoya Mizukuro). All rights reserved.',
+    }
+  };
+
+  let currentLang = 'en';
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang === 'ja' ? 'ja' : 'en';
+    document.getElementById('btn-ja').classList.toggle('active', lang === 'ja');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+    // Update text content
+    document.querySelectorAll('[data-key]').forEach(el => {
+      const key = el.getAttribute('data-key');
+      if (T[lang][key] !== undefined) {
+        el.innerHTML = T[lang][key];
+      }
+    });
+
+    // Update placeholders
+    document.querySelectorAll('[data-placeholder-key]').forEach(el => {
+      const key = el.getAttribute('data-placeholder-key');
+      if (T[lang][key] !== undefined) {
+        el.placeholder = T[lang][key];
+      }
+    });
+  }
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const el = document.querySelector(a.getAttribute('href'));
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // Init English
+  setLang('en');
+</script>
+</body>
+</html>
